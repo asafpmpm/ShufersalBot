@@ -1,0 +1,14 @@
+# secrets
+assaf-sheet-creds.json
+creds/
+
+# local env/docker
+**/.env
+
+# build outputs
+/target/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

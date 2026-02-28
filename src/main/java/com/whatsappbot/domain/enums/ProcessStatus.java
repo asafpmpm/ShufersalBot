@@ -1,0 +1,5 @@
+package com.whatsappbot.domain.enums;
+
+public enum ProcessStatus {
+    S_SHOP, S_ACCOUNT, S_PENDING_FIRST_NAME, S_PENDING_LAST_NAME, S_PENDING_EMAIL, S_DATE, S_NUMBER, S_CART, S_PENDING_PASSWORD, S_PENDING, FEEDBACK, IN_PROGRESS, NONE
+}
