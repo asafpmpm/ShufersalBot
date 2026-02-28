@@ -16,10 +16,6 @@ RUN apt-get update && apt-get install -y \
     --no-install-recommends && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
-RUN wget -qO - https://keys.anydesk.com/repos/DEB-GPG-KEY | apt-key add - && \
-    echo "deb http://deb.anydesk.com/ all main" > /etc/apt/sources.list.d/anydesk.list && \
-    apt-get update && apt-get install -y anydesk
-
 ENV DISPLAY=:99
 
 WORKDIR /app
@@ -28,4 +24,4 @@ COPY --from=build /build/src/main/resources/application.properties config/applic
 COPY --from=build /build/src/main/resources/application-docker.properties config/application-docker.properties
 
 EXPOSE 8080
-CMD ["sh", "-c", "Xvfb :99 -screen 0 1920x1080x24 & openbox & anydesk --service & sleep 5 && echo lolsecret | anydesk --set-password && anydesk --get-id && anydesk --start-service & java -jar whatsapp-bot-solution.jar --spring.profiles.active=docker"]
+CMD ["sh", "-c", "Xvfb :99 -screen 0 1920x1080x24 & openbox & java -jar whatsapp-bot-solution.jar --spring.profiles.active=docker"]
